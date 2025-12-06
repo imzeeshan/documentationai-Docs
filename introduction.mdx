@@ -1,0 +1,105 @@
+---
+title: Introduction
+description: Overview of LucrumBot and its core capabilities for automated day trading
+---
+
+## Getting Started with LucrumBot
+
+LucrumBot is an automated day trading platform that empowers traders to dominate stock, option, and future markets through intelligent algorithms. Our cutting-edge solution enables seamless automated trading, allowing users to maximize investment potential with minimal manual intervention. Whether you're a seasoned trader or just starting, LucrumBot provides the tools needed for consistent market success.
+
+<Columns cols={3}>
+  <Card title="Automated Trading" icon="zap" href="/quick-start">
+    Set up automated strategies for stocks, options, and futures with our intuitive platform.
+  </Card>
+  <Card title="Real-Time Analytics" icon="bar-chart" href="/trading-strategies">
+    Access advanced analytics and performance tracking to optimize your trading decisions.
+  </Card>
+  <Card title="API Integration" icon="plug" href="/api-integration">
+    Integrate LucrumBot with your existing trading tools and platforms via our robust API.
+  </Card>
+</Columns>
+
+## Key Features
+
+LucrumBot offers a comprehensive suite of features designed for modern traders. Our platform supports multiple asset classes including equities, options, and futures, with real-time market data integration.
+
+<Tabs>
+  <Tab title="Stocks" icon="trending-up">
+    Automate stock trading with customizable algorithms that execute based on market conditions.
+    
+    <Steps>
+      <Step title="Connect Account" icon="user">
+        Link your brokerage account securely to LucrumBot.
+      </Step>
+      <Step title="Select Strategy" icon="settings">
+        Choose from pre-built strategies or create custom ones.
+      </Step>
+      <Step title="Go Live" icon="play">
+        Start automated trading with real-time monitoring.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Options" icon="target">
+    Manage complex options strategies with automated entry and exit points.
+    
+    <CodeGroup tabs="Python,JavaScript">
+      ```python
+import lucrumbot as lb
+
+# Initialize options strategy
+strategy = lb.OptionsStrategy(symbol='AAPL', strike=150, expiration='2024-12-31')
+strategy.set_entry_conditions(volume_threshold=1000000, volatility=0.25)
+strategy.execute()
+```
+      ```javascript
+const { OptionsStrategy } = require('lucrumbot');
+
+// Create options trading instance
+const strategy = new OptionsStrategy({
+  symbol: 'AAPL',
+  strike: 150,
+  expiration: '2024-12-31'
+});
+strategy.setConditions({ volumeThreshold: 1000000, volatility: 0.25 });
+strategy.run();
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Futures" icon="clock">
+    Trade futures contracts with precise timing and risk management.
+    
+    <Expandable title="Risk Management Tips" default-open="false">
+      - Always set stop-loss orders to limit potential losses
+      - Diversify across multiple contracts
+      - Monitor margin requirements closely
+      - Use position sizing based on account balance
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Why Choose LucrumBot?
+
+<Callout kind="info">
+  LucrumBot has helped thousands of traders achieve consistent profits through automated execution and intelligent risk management.
+</Callout>
+
+Our platform stands out with its advanced machine learning algorithms that adapt to market conditions in real-time. Unlike manual trading, LucrumBot can monitor multiple markets simultaneously and execute trades at optimal moments.
+
+| Feature | Manual Trading | LucrumBot |
+|---------|----------------|------------|
+| Market Monitoring | Limited to screen time | 24/7 continuous monitoring |
+| Execution Speed | Human reaction time | Instant algorithmic execution |
+| Risk Management | Subjective decisions | Automated stop-loss and position sizing |
+| Multi-Market Coverage | Difficult to track all | Simultaneous monitoring |
+
+<ExpandableGroup>
+  <Expandable title="What is automated trading?" default-open="true">
+    Automated trading uses computer algorithms to execute trades based on predefined criteria, eliminating emotional decision-making and ensuring consistent strategy application.
+  </Expandable>
+  <Expandable title="Supported brokerages" default-open="false">
+    LucrumBot integrates with major brokerages including Interactive Brokers, TD Ameritrade, and E*TRADE for seamless account connectivity.
+  </Expandable>
+  <Expandable title="Security measures" default-open="false">
+    We employ bank-level encryption, two-factor authentication, and secure API keys to protect your trading data and funds.
+  </Expandable>
+</ExpandableGroup>

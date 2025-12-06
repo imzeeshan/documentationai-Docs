@@ -1,0 +1,240 @@
+---
+title: API Integration
+description: Complete guide to integrating with LucrumBot's REST API for automated trading
+---
+
+## API Integration Overview
+
+LucrumBot provides a comprehensive REST API that allows you to integrate automated trading capabilities into your applications, websites, and trading platforms. Our API supports real-time data streaming, order execution, and portfolio management.
+
+<Columns cols={2}>
+  <Card title="REST API" icon="code" href="#rest-api">
+    Access all trading functionality through our RESTful API endpoints.
+  </Card>
+  <Card title="WebSocket Streams" icon="zap" href="#websocket">
+    Receive real-time market data and trade notifications via WebSocket.
+  </Card>
+</Columns>
+
+## Authentication
+
+All API requests require authentication using API keys or OAuth tokens.
+
+<Tabs>
+  <Tab title="API Key" icon="key">
+    <Steps>
+      <Step title="Generate API Key" icon="plus">
+        Create an API key in your LucrumBot dashboard under Settings > API Keys.
+      </Step>
+      <Step title="Include in Headers" icon="file-text">
+        Include the API key in the Authorization header for all requests.
+      </Step>
+      <Step title="Secure Storage" icon="lock">
+        Store API keys securely and rotate them regularly.
+      </Step>
+    </Steps>
+    
+    <CodeGroup tabs="cURL,Python,JavaScript">
+      ```bash
+# API Key authentication
+curl -X GET https://api.lucrumbot.com/v1/portfolio \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"
+```
+      ```python
+import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+}
+
+response = requests.get('https://api.lucrumbot.com/v1/portfolio', headers=headers)
+print(response.json())
+```
+      ```javascript
+const axios = require('axios');
+
+const headers = {
+  'Authorization': 'Bearer YOUR_API_KEY',
+  'Content-Type': 'application/json'
+};
+
+axios.get('https://api.lucrumbot.com/v1/portfolio', { headers })
+  .then(response => console.log(response.data))
+  .catch(error => console.error(error));
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="OAuth" icon="user-check">
+    Use OAuth 2.0 for more secure authentication with token refresh capabilities.
+    
+    <Expandable title="OAuth Flow" default-open="true">
+      1. Redirect users to LucrumBot authorization URL
+      2. User grants permissions
+      3. Receive authorization code
+      4. Exchange code for access and refresh tokens
+      5. Use access token for API calls
+      6. Refresh token when expired
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Core API Endpoints
+
+<Callout kind="info">
+  All API endpoints support JSON request/response formats and include comprehensive error handling.
+</Callout>
+
+### Portfolio Management
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/v1/portfolio` | GET | Retrieve current portfolio holdings |
+| `/v1/portfolio/balance` | GET | Get account balance and margin information |
+| `/v1/portfolio/performance` | GET | Access performance metrics and statistics |
+
+### Order Execution
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/v1/orders` | POST | Place new orders (market, limit, stop) |
+| `/v1/orders` | GET | Retrieve order history and status |
+| `/v1/orders/{orderId}` | DELETE | Cancel pending orders |
+
+### Market Data
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/v1/market/quotes/{symbol}` | GET | Get real-time quotes for symbols |
+| `/v1/market/history/{symbol}` | GET | Retrieve historical price data |
+| `/v1/market/options/{symbol}` | GET | Access options chain data |
+
+## Placing Orders
+
+<Steps>
+  <Step title="Prepare Order Data" icon="edit">
+    Structure your order with symbol, quantity, order type, and parameters.
+  </Step>
+  <Step title="Validate Parameters" icon="check">
+    Ensure all required fields are present and values are within limits.
+  </Step>
+  <Step title="Submit Order" icon="send">
+    POST to the orders endpoint with authentication headers.
+  </Step>
+  <Step title="Monitor Status" icon="eye">
+    Track order status through the API or WebSocket streams.
+  </Step>
+</Steps>
+
+```python
+# Example: Place a market order
+import requests
+
+order_data = {
+    "symbol": "AAPL",
+    "side": "buy",
+    "quantity": 100,
+    "order_type": "market",
+    "time_in_force": "day"
+}
+
+headers = {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+}
+
+response = requests.post(
+    'https://api.lucrumbot.com/v1/orders',
+    json=order_data,
+    headers=headers
+)
+
+if response.status_code == 201:
+    order_id = response.json()['order_id']
+    print(f"Order placed successfully: {order_id}")
+else:
+    print(f"Error: {response.json()}")
+```
+
+## WebSocket Streams
+
+For real-time data, use our WebSocket API to receive live updates.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+const WebSocket = require('ws');
+
+const ws = new WebSocket('wss://stream.lucrumbot.com/v1');
+
+ws.on('open', function open() {
+  // Authenticate
+  ws.send(JSON.stringify({
+    type: 'auth',
+    token: 'YOUR_API_KEY'
+  }));
+  
+  // Subscribe to market data
+  ws.send(JSON.stringify({
+    type: 'subscribe',
+    channels: ['quotes', 'trades'],
+    symbols: ['AAPL', 'GOOGL']
+  }));
+});
+
+ws.on('message', function incoming(data) {
+  const message = JSON.parse(data);
+  console.log('Received:', message);
+});
+```
+  ```python
+import websocket
+import json
+
+def on_message(ws, message):
+    data = json.loads(message)
+    print(f"Received: {data}")
+
+def on_open(ws):
+    # Authenticate
+    auth_msg = {
+        "type": "auth",
+        "token": "YOUR_API_KEY"
+    }
+    ws.send(json.dumps(auth_msg))
+    
+    # Subscribe
+    sub_msg = {
+        "type": "subscribe",
+        "channels": ["quotes", "trades"],
+        "symbols": ["AAPL", "GOOGL"]
+    }
+    ws.send(json.dumps(sub_msg))
+
+ws = websocket.WebSocketApp(
+    "wss://stream.lucrumbot.com/v1",
+    on_message=on_message,
+    on_open=on_open
+)
+
+ws.run_forever()
+```
+</CodeGroup>
+
+## Error Handling
+
+<ExpandableGroup>
+  <Expandable title="Authentication Errors" default-open="false">
+    Check that your API key is valid and hasn't expired. Ensure proper header formatting.
+  </Expandable>
+  <Expandable title="Rate Limiting" default-open="false">
+    API calls are rate limited. Implement exponential backoff for retries.
+  </Expandable>
+  <Expandable title="Order Validation" default-open="false">
+    Verify symbol exists, quantity is valid, and account has sufficient funds.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="alert">
+  Always implement proper error handling and logging in your integration to ensure reliable operation.
+</Callout>

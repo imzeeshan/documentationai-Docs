@@ -1,0 +1,102 @@
+{
+  "name": "LucrumBot Documentation",
+  "initialRoute": "introduction",
+  "colors": {
+    "light": {
+      "brand": "#040404",
+      "heading": "#1a1a1a",
+      "text": "#374151"
+    },
+    "dark": {
+      "brand": "#040404",
+      "heading": "#f2f2f2",
+      "text": "#c1c1c1"
+    }
+  },
+  "navbar": {
+    "actions": {
+      "primary": {
+        "title": "Start Trading",
+        "link": "https://app.lucrumbot.com/signup"
+      },
+      "links": [
+        {
+          "title": "Login",
+          "link": "https://app.lucrumbot.com/login"
+        },
+        {
+          "title": "Support",
+          "link": "mailto:support@lucrumbot.com"
+        }
+      ]
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "icon": "rocket",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "star"
+              },
+              {
+                "title": "Quick Start",
+                "path": "quick-start",
+                "icon": "zap"
+              }
+            ]
+          },
+          {
+            "group": "Trading Features",
+            "icon": "trending-up",
+            "pages": [
+              {
+                "title": "Trading Strategies",
+                "path": "trading-strategies",
+                "icon": "target"
+              },
+              {
+                "title": "API Integration",
+                "path": "api-integration",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "terminal",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "icon": "server",
+            "openapi": "openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock",
+        "pages": [
+          {
+            "title": "Release History",
+            "path": "changelog",
+            "icon": "history"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "robots:index": true,
+    "robots:follow": true
+  }
+}

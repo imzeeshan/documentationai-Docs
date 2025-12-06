@@ -1,0 +1,114 @@
+---
+title: Quick Start
+description: Step-by-step guide to setting up and starting your first automated trade with LucrumBot
+---
+
+## Getting Started with LucrumBot
+
+Welcome to LucrumBot! This guide will walk you through setting up your account and executing your first automated trade in just a few minutes. Our platform is designed for both beginners and experienced traders, with intuitive interfaces and powerful automation features.
+
+<Steps>
+  <Step title="Create Your Account" icon="user">
+    Visit our website and sign up for a free trial account. Provide your email address and create a secure password.
+    
+    <Callout kind="tip">
+      Use a strong password with at least 12 characters, including uppercase, lowercase, numbers, and symbols.
+    </Callout>
+  </Step>
+  <Step title="Verify Your Identity" icon="shield">
+    Complete the verification process by uploading government-issued ID and proof of address. This ensures compliance with regulatory requirements.
+  </Step>
+  <Step title="Connect Brokerage Account" icon="link">
+    Link your brokerage account securely through our encrypted connection. We support major brokerages including Interactive Brokers and TD Ameritrade.
+    
+    <CodeGroup tabs="API Key,Token">
+      ```bash
+# Using API key method
+curl -X POST https://api.lucrumbot.com/v1/connections \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"brokerage": "interactive_brokers", "credentials": {"username": "your_username", "password": "your_password"}}'
+```
+      ```bash
+# Using OAuth token method
+export LUCUMRBOT_TOKEN="your_oauth_token"
+lucrumbot connect --brokerage td_ameritrade --token $LUCUMRBOT_TOKEN
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Choose Your Strategy" icon="settings">
+    Select from our pre-built strategies or create a custom one. Start with our beginner-friendly "Trend Follower" strategy.
+  </Step>
+  <Step title="Set Risk Parameters" icon="alert-triangle">
+    Configure your risk management settings, including maximum position size and stop-loss levels.
+    
+    <Expandable title="Risk Management Best Practices" default-open="true">
+      - Never risk more than 1-2% of your account on a single trade
+      - Set stop-loss orders at logical support levels
+      - Use position sizing based on volatility
+      - Regularly review and adjust your risk parameters
+    </Expandable>
+  </Step>
+  <Step title="Start Trading" icon="play">
+    Activate your automated trading strategy and monitor performance through our real-time dashboard.
+  </Step>
+</Steps>
+
+## Understanding the Dashboard
+
+Once your strategy is running, use the dashboard to monitor performance and make adjustments.
+
+<Tabs>
+  <Tab title="Performance" icon="bar-chart">
+    Track your portfolio's performance with detailed charts and metrics.
+    
+    <Image
+      src="https://cdn.lucrumbot.com/dashboard-performance.png"
+      alt="Performance dashboard showing profit/loss charts and key metrics"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Trades" icon="activity">
+    View all executed trades with entry/exit prices and timestamps.
+    
+    | Symbol | Action | Quantity | Price | Time |
+    |--------|--------|----------|-------|------|
+    | AAPL | BUY | 100 | $150.25 | 09:30:15 |
+    | TSLA | SELL | 50 | $220.80 | 10:45:22 |
+    | GOOGL | BUY | 25 | $2800.00 | 11:15:33 |
+  </Tab>
+  <Tab title="Alerts" icon="bell">
+    Monitor system alerts and notifications for important events.
+    
+    <Callout kind="alert">
+      Remember to check alerts regularly for strategy adjustments or market events that may require attention.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Troubleshooting Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Connection failed to brokerage" default-open="false">
+    Ensure your brokerage credentials are correct and that your account has API access enabled. Check our supported brokerages list for compatibility.
+  </Expandable>
+  <Expandable title="Strategy not executing trades" default-open="false">
+    Verify that market conditions match your strategy's entry criteria. Check your account balance and ensure sufficient funds are available.
+  </Expandable>
+  <Expandable title="Dashboard not loading" default-open="false">
+    Clear your browser cache and try a different browser. If issues persist, contact our support team.
+  </Expandable>
+</ExpandableGroup>
+
+## Next Steps
+
+Now that you've completed the quick start, explore our advanced features:
+
+<Columns cols={2}>
+  <Card title="Trading Strategies" icon="target" href="/trading-strategies">
+    Learn about advanced trading strategies and customization options.
+  </Card>
+  <Card title="API Integration" icon="code" href="/api-integration">
+    Integrate LucrumBot with your own applications and tools.
+  </Card>
+</Columns>

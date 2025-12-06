@@ -1,0 +1,185 @@
+---
+title: Trading Strategies
+description: Comprehensive guide to LucrumBot's trading strategies for stocks, options, and futures
+---
+
+## Trading Strategies Overview
+
+LucrumBot offers a wide range of automated trading strategies designed for different market conditions and risk profiles. Our strategies combine technical analysis, machine learning, and risk management to help traders achieve consistent results across stocks, options, and futures markets.
+
+<Columns cols={3}>
+  <Card title="Trend Following" icon="trending-up" href="#trend-following">
+    Capture major market trends with momentum-based strategies.
+  </Card>
+  <Card title="Mean Reversion" icon="refresh-cw" href="#mean-reversion">
+    Profit from price corrections to historical averages.
+  </Card>
+  <Card title="Arbitrage" icon="shuffle" href="#arbitrage">
+    Exploit price differences across markets and instruments.
+  </Card>
+</Columns>
+
+## Trend Following Strategies
+
+Trend following strategies identify and ride major market movements, buying when prices are rising and selling when they fall.
+
+<Tabs>
+  <Tab title="Stocks" icon="bar-chart">
+    <Steps>
+      <Step title="Identify Trend" icon="search">
+        Use moving averages and trend indicators to detect market direction.
+      </Step>
+      <Step title="Entry Signal" icon="plus">
+        Enter positions when price breaks above resistance levels.
+      </Step>
+      <Step title="Position Management" icon="settings">
+        Adjust position size based on trend strength and volatility.
+      </Step>
+      <Step title="Exit Strategy" icon="minus">
+        Exit when trend reverses or profit targets are hit.
+      </Step>
+    </Steps>
+    
+    <CodeGroup tabs="Python,JavaScript">
+      ```python
+from lucrumbot.strategies import TrendFollower
+
+# Initialize trend following strategy
+strategy = TrendFollower(
+    symbol='SPY',
+    fast_ma=20,
+    slow_ma=50,
+    stop_loss=0.02,
+    take_profit=0.05
+)
+
+# Set risk parameters
+strategy.set_risk_management(max_position_size=0.1, max_drawdown=0.05)
+
+# Start trading
+strategy.run()
+```
+      ```javascript
+const { TrendFollower } = require('lucrumbot');
+
+const strategy = new TrendFollower({
+  symbol: 'SPY',
+  fastMA: 20,
+  slowMA: 50,
+  stopLoss: 0.02,
+  takeProfit: 0.05
+});
+
+strategy.configureRisk({
+  maxPositionSize: 0.1,
+  maxDrawdown: 0.05
+});
+
+strategy.start();
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Futures" icon="clock">
+    Futures trend following focuses on commodity and index futures with higher leverage.
+    
+    <Expandable title="Futures Trading Considerations" default-open="true">
+      - Higher leverage means amplified gains and losses
+      - Monitor margin requirements closely
+      - Consider overnight holding costs
+      - Use appropriate position sizing for volatility
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Mean Reversion Strategies
+
+Mean reversion strategies bet on prices returning to their historical averages after deviations.
+
+<Callout kind="info">
+  Mean reversion works best in range-bound markets and can be risky during strong trends.
+</Callout>
+
+| Strategy Type | Best Market | Risk Level | Expected Return |
+|---------------|-------------|------------|-----------------|
+| Simple Reversion | Sideways | Low | 5-15% annually |
+| Statistical Arb | Correlated pairs | Medium | 10-25% annually |
+| Options Reversion | Volatile | High | 20-40% annually |
+
+## Arbitrage Opportunities
+
+Arbitrage strategies exploit price inefficiencies across different markets or instruments.
+
+<ExpandableGroup>
+  <Expandable title="Cross-Market Arbitrage" default-open="false">
+    Profit from price differences between exchanges or market makers. Requires fast execution and low latency connections.
+  </Expandable>
+  <Expandable title="Statistical Arbitrage" default-open="false">
+    Trade correlated assets when their relationship deviates from historical norms. Uses cointegration and error correction models.
+  </Expandable>
+  <Expandable title="Options Arbitrage" default-open="false">
+    Exploit mispricings in options relative to underlying assets using put-call parity and volatility skew.
+  </Expandable>
+</ExpandableGroup>
+
+## Risk Management
+
+All strategies include built-in risk management features to protect your capital.
+
+<Steps>
+  <Step title="Position Sizing" icon="scale">
+    Calculate position sizes based on account balance and risk tolerance.
+  </Step>
+  <Step title="Stop Losses" icon="shield">
+    Set automatic stop-loss orders to limit potential losses.
+  </Step>
+  <Step title="Portfolio Diversification" icon="layers">
+    Spread risk across multiple strategies and asset classes.
+  </Step>
+  <Step title="Performance Monitoring" icon="bar-chart">
+    Regularly review strategy performance and adjust parameters.
+  </Step>
+</Steps>
+
+## Custom Strategy Development
+
+Create your own strategies using our strategy builder or Python SDK.
+
+```python
+# Custom strategy example
+import pandas as pd
+from lucrumbot import Strategy, Order
+
+class CustomStrategy(Strategy):
+    def __init__(self, symbol, params):
+        super().__init__(symbol)
+        self.params = params
+    
+    def on_market_data(self, data):
+        # Implement your trading logic here
+        if self.should_buy(data):
+            self.place_order(Order.BUY, self.calculate_quantity())
+        elif self.should_sell(data):
+            self.place_order(Order.SELL, self.calculate_quantity())
+    
+    def should_buy(self, data):
+        # Your buy condition logic
+        return data['price'] > data['ma_20'] and data['rsi'] < 30
+    
+    def should_sell(self, data):
+        # Your sell condition logic
+        return data['price'] < data['ma_20'] and data['rsi'] > 70
+    
+    def calculate_quantity(self):
+        # Position sizing logic
+        risk_amount = self.account_balance * 0.01  # 1% risk
+        stop_distance = self.params['stop_loss']
+        return int(risk_amount / stop_distance)
+
+# Usage
+strategy = CustomStrategy('AAPL', {'stop_loss': 2.0})
+strategy.run()
+```
+
+<Callout kind="tip">
+  Start with small position sizes when testing custom strategies to validate performance before scaling up.
+</Callout>

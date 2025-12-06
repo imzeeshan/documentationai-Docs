@@ -1,0 +1,189 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: LucrumBot API
+  license:
+    name: MIT
+servers:
+  - url: https://api.lucrumbot.com/v1
+paths:
+  /trades:
+    get:
+      summary: List all trades
+      operationId: listTrades
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: An paged array of trades
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trades'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Execute a new trade
+      operationId: createTrades
+      responses:
+        201:
+          description: Trade executed successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /trades/{tradeId}:
+    get:
+      summary: Get details for a specific trade
+      operationId: showTradeById
+      parameters:
+        - name: tradeId
+          in: path
+          required: true
+          description: The id of the trade to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Trade details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trades'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /portfolio:
+    get:
+      summary: Retrieve current portfolio holdings
+      operationId: getPortfolio
+      responses:
+        200:
+          description: Portfolio data retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolio'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /strategies:
+    get:
+      summary: List available trading strategies
+      operationId: listStrategies
+      responses:
+        200:
+          description: Strategies retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Strategies'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new trading strategy
+      operationId: createStrategy
+      responses:
+        201:
+          description: Strategy created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Trade:
+      required:
+        - id
+        - symbol
+      properties:
+        id:
+          type: integer
+          format: int64
+        symbol:
+          type: string
+        quantity:
+          type: integer
+        price:
+          type: number
+        side:
+          type: string
+          enum: [buy, sell]
+    Trades:
+      type: array
+      items:
+        $ref: '#/components/schemas/Trade'
+    Portfolio:
+      type: array
+      items:
+        $ref: '#/components/schemas/Holding'
+    Holding:
+      required:
+        - symbol
+        - quantity
+      properties:
+        symbol:
+          type: string
+        quantity:
+          type: integer
+        average_price:
+          type: number
+        current_value:
+          type: number
+    Strategy:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        parameters:
+          type: object
+    Strategies:
+      type: array
+      items:
+        $ref: '#/components/schemas/Strategy'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
